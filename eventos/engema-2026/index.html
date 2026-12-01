@@ -15,23 +15,35 @@ h1{color:#184f39;font-size:clamp(1.9rem,4.5vw,2.65rem);line-height:1.18;letter-s
 .qr{display:flex;gap:22px;align-items:center;margin-top:30px;padding:20px;border:1px solid #d7e8de;border-radius:14px}.qr img{width:150px;height:150px}
 a{color:#256b4d;font-weight:750;text-decoration:none}.nav{margin-top:30px}.foot{margin-top:36px;color:#718078;font-size:.9rem}
 @media(max-width:650px){.card{padding:28px 22px}.materiais{grid-template-columns:1fr}.qr{flex-direction:column;text-align:center}}
-</style></head>
+.material-action{display:inline-block;margin-top:12px;padding:10px 15px;border-radius:10px;background:#256b4d;color:#fff;border:0;font:inherit;font-weight:750;cursor:pointer}.material-action[hidden],.viewer[hidden]{display:none!important}.viewer{margin-top:20px;border:1px solid #cfe5d8;border-radius:12px;overflow:hidden;background:#f1f8f4}.viewer iframe{display:block;width:100%;height:clamp(360px,65vw,680px);border:0}.viewer-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:12px}.viewer-head button{border:1px solid #cfe5d8;background:#fff;color:#256b4d;font:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}</style></head>
 <body><main class="wrap"><section class="card">
 <p class="evento">XXVIII ENGEMA — 2026</p>
 <h1>Da lógica corporativa ao valor público: ESG na Administração Pública Municipal</h1>
-<div class="meta"><span>Ensaio Acadêmico</span><span>Submissão nº 276</span><span>Governança e Sustentabilidade em Organizações</span><span>Apresentação oral online</span><span>Trabalho submetido</span></div>
+<div class="meta"><span>Ensaio Acadêmico</span><span>Submissão nº 276</span><span>Governança e Sustentabilidade em Organizações</span><span>Apresentação oral online</span><span>Trabalho submetido</span><span>Fast-track em avaliação</span></div>
 <div class="destaque"><strong>Autor: Vitor Alexandre Júnior</strong><br><strong>Afiliação cadastrada no ENGEMA: Universidade de Uberaba (UNIUBE).</strong><br>
 Mestrando no Programa de Mestrado Profissional em Administração Pública em Rede Nacional (PROFIAP) – Universidade Federal de Viçosa Campus Rio Paranaíba (UFV CRP).<br>
 <strong>Tecnólogo em Gestão de Recursos Humanos pela Universidade de Uberaba (UNIUBE).</strong></div>
 <h2>Sobre o trabalho</h2>
 <p>O ensaio discute criticamente a aplicação dos princípios ESG na Administração Pública municipal, destacando os limites da transposição automática de modelos corporativos para o setor público.</p>
 <p>A proposta parte da perspectiva do valor público e apresenta diretrizes relacionadas à governança, às compras públicas sustentáveis e à construção de indicadores adequados à realidade municipal.</p>
-<h2>Materiais</h2><div class="materiais">
-<div class="material"><strong>Artigo completo</strong><br><span>Será disponibilizado oportunamente, após a publicação oficial do trabalho.</span></div>
-<div class="material"><strong>Apresentação</strong><br><span>Os slides serão disponibilizados após a apresentação no evento.</span></div>
+<h2>Materiais</h2><p>Versão autoral do ensaio e apresentação acadêmica. A avaliação para possível fast-track permanece em andamento, sem indicação de aceite ou publicação em periódico.</p>
+<div class="materiais">
+<div class="material"><strong>Artigo completo</strong><br><span id="article-status">PDF autoral em preparação para disponibilização.</span><br><a id="article-link" class="material-action" hidden href="ARTIGO_DALOGICACORPVLEPUB_XXVIII_ENGEMA_VAJ.pdf" target="_blank" rel="noopener">Visualizar artigo em PDF</a></div>
+<div class="material"><strong>Apresentação</strong><br><span id="slides-status">Visualização dos sete slides em preparação.</span><br><button id="slides-link" class="material-action" hidden type="button">Visualizar apresentação</button></div>
 </div>
+<section id="slides-viewer" class="viewer" hidden aria-label="Visualização da apresentação"><div class="viewer-head"><strong>Apresentação • XXVIII ENGEMA</strong><button type="button" id="slides-full">Tela cheia</button><button type="button" id="slides-close">Fechar</button></div><iframe id="slides-frame" title="Apresentação do ensaio acadêmico em PDF" loading="lazy"></iframe></section>
 <section class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Ftojunio.github.io%2Feventos%2Fengema-2026%2F" alt="QR Code da página do ENGEMA">
 <div><h2 style="margin:0 0 6px">Compartilhe esta página</h2><p>Escaneie para acessar a página do trabalho.</p><strong>tojunio.github.io/eventos/engema-2026/</strong></div></section>
 <p class="nav"><a href="../">← Voltar aos eventos</a> &nbsp;·&nbsp; <a href="../../">Página principal</a></p>
 <p class="foot">Página acadêmica do trabalho • XXVIII ENGEMA • 2026</p>
-</section></main></body></html>
+</section></main><script>
+(async()=>{const article='ARTIGO_DALOGICACORPVLEPUB_XXVIII_ENGEMA_VAJ.pdf',slides='APRESEN_DALOGICACORPVLEPUB_XXVIII_ENGEMA_VAJ.pdf';
+async function exists(file){try{const r=await fetch(file,{method:'HEAD',cache:'no-cache'});return r.ok&&/application\/pdf/i.test(r.headers.get('content-type')||'')}catch{return false}}
+if(await exists(article)){document.getElementById('article-status').textContent='Versão autoral • PDF';document.getElementById('article-link').hidden=false}
+if(await exists(slides)){document.getElementById('slides-status').textContent='Sete slides • visualização no navegador';document.getElementById('slides-link').hidden=false}
+const viewer=document.getElementById('slides-viewer'),frame=document.getElementById('slides-frame');
+document.getElementById('slides-link').onclick=()=>{viewer.hidden=false;frame.src=slides+'#toolbar=0&navpanes=0';viewer.scrollIntoView({behavior:'smooth',block:'start'})};
+document.getElementById('slides-close').onclick=()=>{viewer.hidden=true;frame.removeAttribute('src')};
+document.getElementById('slides-full').onclick=()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{})};
+})();
+</script></body></html>
